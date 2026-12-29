@@ -1,7 +1,7 @@
 {
   "name": "myspace-backend",
   "version": "1.0.0",
-  "description": "Backend para MySpace - Gestión personal de repos, IAs y proyectos",
+  "description": "MySpace API — Express, Prisma, JWT, and GitHub OAuth",
   "main": "src/index.js",
   "type": "module",
   "scripts": {
@@ -20,7 +20,7 @@
     "ai",
     "projects"
   ],
-  "author": "",
+  "author": "Izan Rubio Cerezo",
   "license": "MIT",
   "dependencies": {
     "@octokit/rest": "^22.0.1",

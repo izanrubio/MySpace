@@ -1,57 +1,54 @@
 #!/bin/bash
+set -euo pipefail
 
-echo "🚀 Configurando MySpace - MVP"
+echo "Setting up MySpace"
 echo ""
 
-# Verificar Node.js
-if ! command -v node &> /dev/null
-then
-    echo "❌ Node.js no está instalado. Por favor instala Node.js >= 18"
+if ! command -v node &> /dev/null; then
+    echo "Node.js is not installed. Please install Node.js 18 or newer."
     exit 1
 fi
 
-echo "✅ Node.js $(node -v) detectado"
+echo "Node.js $(node -v) detected"
 
-# Verificar PostgreSQL
-if ! command -v psql &> /dev/null
-then
-    echo "⚠️  PostgreSQL no detectado. Asegúrate de tenerlo instalado y corriendo"
+if ! command -v psql &> /dev/null; then
+    echo "PostgreSQL was not detected. Make sure it is installed and running."
 fi
 
 echo ""
-echo "📦 Instalando dependencias del backend..."
+echo "Installing backend dependencies..."
 cd backend
 npm install
 
 echo ""
-echo "📦 Instalando dependencias del frontend..."
+echo "Installing frontend dependencies..."
 cd ../frontend
 npm install
 
 echo ""
-echo "✅ Instalación completada!"
+echo "Install complete."
 echo ""
-echo "📝 Próximos pasos:"
+echo "Next steps:"
 echo ""
-echo "1. Configura PostgreSQL y crea la base de datos:"
+echo "1. Create the database:"
 echo "   createdb myspace_db"
 echo ""
-echo "2. Configura el archivo .env en backend/:"
+echo "2. Configure backend/.env:"
 echo "   cd backend"
 echo "   cp .env.example .env"
-echo "   # Edita .env con tus credenciales"
+echo "   # Edit .env with your credentials and secrets"
 echo ""
-echo "3. Ejecuta las migraciones de Prisma:"
+echo "3. Run Prisma migrations:"
 echo "   cd backend"
 echo "   npx prisma generate"
-echo "   npx prisma migrate dev --name init"
+echo "   npx prisma migrate dev"
 echo ""
-echo "4. Inicia el backend:"
+echo "4. Start the backend:"
 echo "   cd backend"
 echo "   npm run dev"
 echo ""
-echo "5. En otra terminal, inicia el frontend:"
+echo "5. In another terminal, start the frontend:"
 echo "   cd frontend"
 echo "   npm run dev"
 echo ""
-echo "🎉 Luego abre http://localhost:5173 en tu navegador"
+echo "Then open http://localhost:5173"
