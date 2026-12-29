@@ -1,7 +1,9 @@
 {
   "name": "myspace-frontend",
   "version": "1.0.0",
-  "description": "Frontend para MySpace - Dashboard de gestión personal",
+  "description": "MySpace frontend — React dashboard for repos, AI tools, and projects",
+  "author": "Izan Rubio Cerezo",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
